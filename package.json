@@ -1,0 +1,25 @@
+{
+  "name": "hiring-fullstack-todo",
+  "version": "1.0.0",
+  "description": "Full Stack TODO App with React and Node.js - Monorepo with pnpm",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install",
+    "start": "concurrently \"npm run start:server\" \"npm run start:client\"",
+    "start:client": "cd client && npm run start",
+    "start:server": "cd server && npm run start",
+    "clean": "cd client && npm run clean && cd ../server && npm run clean"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "keywords": ["todo", "react", "nodejs", "typescript", "mongodb", "monorepo", "pnpm"],
+  "author": "Your Name",
+  "license": "MIT",
+  "packageManager": "pnpm@8.15.0"
+}

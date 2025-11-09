@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "TODO App API",
+    "description": "Full Stack TODO App API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "createdTodoId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the server is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All TODOs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/todos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Retrieve all TODO items"
+      },
+      "response": []
+    },
+    {
+      "name": "Create TODO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learn TypeScript\",\n  \"description\": \"Study backend development with TypeScript and Node.js\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/todos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos"]
+        },
+        "description": "Create a new TODO item"
+      },
+      "response": []
+    },
+    {
+      "name": "Update TODO",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learn TypeScript and Express.js\",\n  \"description\": \"Master backend development with TypeScript, Node.js and Express.js\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/todos/{{createdTodoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos", "{{createdTodoId}}"]
+        },
+        "description": "Update an existing TODO item"
+      },
+      "response": []
+    },
+    {
+      "name": "Toggle TODO Done Status",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/todos/{{createdTodoId}}/done",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos", "{{createdTodoId}}", "done"]
+        },
+        "description": "Toggle the done status of a TODO item"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete TODO",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/todos/{{createdTodoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "todos", "{{createdTodoId}}"]
+        },
+        "description": "Delete a TODO item"
+      },
+      "response": []
+    },
+    {
+      "name": "Test Scenarios",
+      "description": "Various test scenarios for the TODO API",
+      "item": [
+        {
+          "name": "Create TODO - Minimal (Title Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Minimal TODO item\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/todos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "todos"]
+            },
+            "description": "Create TODO with only title (no description)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create TODO - Empty Description",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TODO with empty description\",\n  \"description\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/todos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "todos"]
+            },
+            "description": "Create TODO with empty description string"
+          },
+          "response": []
+        },
+        {
+          "name": "Update TODO - Title Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title only\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/todos/{{createdTodoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "todos", "{{createdTodoId}}"]
+            },
+            "description": "Update only the title of a TODO"
+          },
+          "response": []
+        },
+        {
+          "name": "Update TODO - Description Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description only\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/todos/{{createdTodoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "todos", "{{createdTodoId}}"]
+            },
+            "description": "Update only the description of a TODO"
+          },
+          "response": []
+        },
+        {
+          "name": "Create TODO - Invalid (Missing Title)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"This should fail without title\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/todos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "todos"]
+            },
+            "description": "Attempt to create TODO without title (should fail)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create TODO - Long Title (Validation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"This is a very long title that exceeds the maximum character limit of 100 characters and should trigger validation error\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/todos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "todos"]
+            },
+            "description": "Attempt to create TODO with title exceeding 100 characters (should fail)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "// Set createdTodoId variable after creating a TODO",
+          "if (pm.response.code === 201) {",
+          "    const response = pm.response.json();",
+          "    pm.collectionVariables.set(\"createdTodoId\", response.data.todo._id);",
+          "    console.log(\"Created TODO ID:\", response.data.todo._id);",
+          "}",
+          "",
+          "// Basic response validation tests",
+          "pm.test(\"Status code is successful\", function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+          "});",
+          "",
+          "pm.test(\"Response has correct structure\", function () {",
+          "    if (pm.response.code !== 204) {",
+          "        const response = pm.response.json();",
+          "        pm.expect(response).to.have.property(\"status\");",
+          "        pm.expect(response).to.have.property(\"data\");",
+          "    }",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ]
+}
